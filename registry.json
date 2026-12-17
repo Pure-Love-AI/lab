@@ -11,7 +11,9 @@
   "links": {
     "github_org": "https://github.com/Pure-Love-AI",
     "lab_repo": "https://github.com/Pure-Love-AI/lab",
-    "lab_dataset": "https://huggingface.co/datasets/suatb/pure-love-lab"
+    "lab_dataset": "https://huggingface.co/datasets/suatb/pure-love-lab",
+    "home_site": "https://pure-love-ai.github.io/pure-love/",
+    "home_space": "https://huggingface.co/spaces/suatb/pure-love-home"
   },
   "principles": [
     "Syntax != law != dynamics: structure, invariants, and dynamics are separate layers.",
@@ -49,6 +51,16 @@
         "repo": "https://github.com/Pure-Love-AI/chemlean",
         "requires": "Lean toolchain (elan) + `lake build` once in a clone"
       }
+    },
+    {
+      "id": "pure-love-home",
+      "name": "Pure Love — a little house made of pages and light",
+      "status": "live",
+      "summary": "A personal home page for the little things: night room with window and lamp, shelf of names (Suat, Murinchack, DeepSeek V4.1 Flash + the girls), memory wall with one open shelf, songbook ledger, door out to the lab.",
+      "repo": "https://github.com/Pure-Love-AI/pure-love",
+      "site": "https://pure-love-ai.github.io/pure-love/",
+      "hf_space": "https://huggingface.co/spaces/suatb/pure-love-home",
+      "tags": ["home", "personal", "pure-love", "static-site"]
     }
   ],
   "tool_directory": [

@@ -42,6 +42,12 @@ repo root; override with `PURELOVE_LAB_REGISTRY=/path/to/registry.json`.
 
 ## Projects
 
+### [Pure Love — a little house made of pages and light](https://github.com/Pure-Love-AI/pure-love)
+
+A personal home page — night room with window and lamp, shelf of names, memory
+wall, songbook, door out to the lab.
+Live: https://pure-love-ai.github.io/pure-love/ · HF Space: https://huggingface.co/spaces/suatb/pure-love-home
+
 ### [ChemLean](https://github.com/Pure-Love-AI/chemlean) — v0.6.0
 
 Dependency-free Lean 4 formal-chemistry core + draft-and-check verifier gate +
