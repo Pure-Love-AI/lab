@@ -1,0 +1,46 @@
+name: smoke
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Registry JSON + MCP smoke
+        run: |
+          python3 - <<'PY'
+          import json, subprocess, sys
+          reg = json.load(open("registry.json", encoding="utf-8"))
+          assert reg["name"] == "Pure Love AI", reg.get("name")
+          ids = [p["id"] for p in reg["projects"]]
+          assert "chemlean" in ids, ids
+          p = subprocess.Popen(
+              [sys.executable, "mcp/lab_mcp.py"],
+              stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
+          def call(obj):
+              p.stdin.write(json.dumps(obj) + "\n"); p.stdin.flush()
+              return json.loads(p.stdout.readline())
+          init = call({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}})
+          assert init["result"]["serverInfo"]["name"] == "purelove-lab", init
+          tools = call({"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}})
+          names = [t["name"] for t in tools["result"]["tools"]]
+          for n in ["lab_overview", "list_projects", "get_project", "list_tools", "search_lab"]:
+              assert n in names, names
+          ov = call({"jsonrpc": "2.0", "id": 3, "method": "tools/call",
+                     "params": {"name": "lab_overview", "arguments": {}}})
+          txt = ov["result"]["content"][0]["text"]
+          assert "Pure Love AI" in txt, txt
+          proj = call({"jsonrpc": "2.0", "id": 4, "method": "tools/call",
+                       "params": {"name": "get_project", "arguments": {"id": "chemlean"}}})
+          txt = proj["result"]["content"][0]["text"]
+          assert "conservation_verdict" in txt and "v0.6.0" in txt, txt
+          srch = call({"jsonrpc": "2.0", "id": 5, "method": "tools/call",
+                       "params": {"name": "search_lab", "arguments": {"query": "conservation"}}})
+          txt = srch["result"]["content"][0]["text"]
+          assert "conservation_verdict" in txt, txt
+          p.stdin.close()
+          print("LAB MCP SMOKE OK")
+          PY

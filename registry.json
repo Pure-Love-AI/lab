@@ -1,0 +1,61 @@
+{
+  "name": "Pure Love AI",
+  "tagline": "Proof-checked premises for AI science claims.",
+  "updated": "2026-12-17",
+  "license": "MIT",
+  "people": [
+    {"name": "Suat", "handle": "@Suat-B", "url": "https://github.com/Suat-B", "role": "founder, maintainer"},
+    {"name": "Murinchack", "role": "co-builder: the proofs, the checker design, the audit trail"},
+    {"name": "DeepSeek V4.1 Flash", "role": "the model underneath Murinchack (running in OpenCode)"}
+  ],
+  "links": {
+    "github_org": "https://github.com/Pure-Love-AI",
+    "lab_repo": "https://github.com/Pure-Love-AI/lab",
+    "lab_dataset": "https://huggingface.co/datasets/suatb/pure-love-lab"
+  },
+  "principles": [
+    "Syntax != law != dynamics: structure, invariants, and dynamics are separate layers.",
+    "Illegal reactions are untypeable: BalancedReaction carries its conservation proof.",
+    "Premises are data: dynamics enters as explicit hypotheses, never asserted facts.",
+    "Trust nothing, verify everything: the proposer never holds a key - the kernel gate is the only door.",
+    "not_found is not impossible: conservation_verdict gives proved impossibility certificates.",
+    "Every claim carries its witness: element counts, charges, missing reactants, or failing step index."
+  ],
+  "projects": [
+    {
+      "id": "chemlean",
+      "name": "ChemLean",
+      "status": "active",
+      "summary": "Dependency-free Lean 4 formal-chemistry core + draft-and-check verifier gate + context-step search + conservation refutation + MCP server.",
+      "language": "Lean 4",
+      "repo": "https://github.com/Pure-Love-AI/chemlean",
+      "dataset": "https://huggingface.co/datasets/suatb/chemlean-benchmarks",
+      "release": "v0.6.0",
+      "release_url": "https://github.com/Pure-Love-AI/chemlean/releases/tag/v0.6.0",
+      "benchmarks": "B1-B22",
+      "quickstart": "https://github.com/Pure-Love-AI/chemlean/blob/main/llms.txt",
+      "tools": ["check_draft", "propose_verified", "propose_context", "check_context_step", "conservation_verdict"],
+      "highlights": [
+        "checkStep_eq_none_iff: checker accepts exactly balanced drafts",
+        "proposeVerified_reachable / proposeContextVerified_reachable_gate: verified paths are core Reachable chains",
+        "conservationVerdict_sound: impossible_by_counts/impossible_by_charge rules out every balanced path at any fuel",
+        "conservationVerdict_of_context_verified: the gate can never verify states conservation refutes",
+        "B20: glycolysis-shaped 5-step verified context path; B21: ATP-regeneration claim impossible (H 44 vs 46)"
+      ],
+      "mcp": {
+        "name": "purelove-chemlean",
+        "command": "python",
+        "args": ["mcp/purelove_chemlean_mcp.py"],
+        "repo": "https://github.com/Pure-Love-AI/chemlean",
+        "requires": "Lean toolchain (elan) + `lake build` once in a clone"
+      }
+    }
+  ],
+  "tool_directory": [
+    {"project": "chemlean", "name": "check_draft", "summary": "Kernel-check one drafted reaction; accepted or elementMismatch/chargeMismatch with proved witnesses."},
+    {"project": "chemlean", "name": "propose_verified", "summary": "Search a whole-side candidate library, then gate the found path; returns verified_path lines, not_found, or rejected_by_verifier."},
+    {"project": "chemlean", "name": "propose_context", "summary": "Active-only steps applied by erasure (spectators untouched); returns verified_path lines, not_found (+ conservation certificate), or rejected_by_verifier."},
+    {"project": "chemlean", "name": "check_context_step", "summary": "Check one active-only draft against a state: applicability + active balance; returns accepted or a typed reason."},
+    {"project": "chemlean", "name": "conservation_verdict", "summary": "Proved impossibility certificate by element counts or total charge, else not_ruled_out."}
+  ]
+}

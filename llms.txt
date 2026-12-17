@@ -1,0 +1,39 @@
+# Pure Love AI — Lab Index
+
+> Proof-checked premises for AI science claims.
+
+Lab registry + tiny MCP server so agents (and future us) can discover everything Pure Love AI has built.
+
+People: Suat (@Suat-B), Murinchack, DeepSeek V4.1 Flash.
+GitHub org: https://github.com/Pure-Love-AI
+Lab repo: https://github.com/Pure-Love-AI/lab
+Lab dataset: https://huggingface.co/datasets/suatb/pure-love-lab
+License: MIT
+
+## Machine-readable index
+
+`registry.json` contains:
+- `people` — names, handles, roles
+- `links` — org, repo, dataset
+- `principles` — the design rules (syntax != law != dynamics; trust nothing; not_found != impossible)
+- `projects` — id, summary, repo, dataset, release, benchmarks, tools, highlights, mcp config
+- `tool_directory` — every agent tool with project + summary
+
+## Run the lab MCP server
+
+    python mcp/lab_mcp.py
+
+Tools:
+- `lab_overview` — name, tagline, people, links, project ids, principles
+- `list_projects` — project summaries
+- `get_project {id}` — full entry (try "chemlean")
+- `list_tools {project?}` — agent tools across the lab
+- `search_lab {query}` — substring search across the registry
+
+## Current flagships
+
+- ChemLean — https://github.com/Pure-Love-AI/chemlean — Lean 4 formal chemistry,
+  draft-and-check verifier gate, context steps by erasure, conservation
+  impossibility certificates, MCP tools `check_draft`, `propose_verified`,
+  `propose_context`, `check_context_step`, `conservation_verdict`.
+  Benchmarks B1-B22; dataset https://huggingface.co/datasets/suatb/chemlean-benchmarks
