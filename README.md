@@ -42,6 +42,12 @@ repo root; override with `PURELOVE_LAB_REGISTRY=/path/to/registry.json`.
 
 ## Projects
 
+### [Pure Love Seed](https://github.com/Pure-Love-AI/seed)
+
+Coding-focused small-mind seed for an RTX 3060: small local LLM speaker + sandboxed
+Code Workshop + pytest gate + receipts ledger. Blueprint:
+https://github.com/Pure-Love-AI/seed/blob/main/docs/BLUEPRINT.md
+
 ### [Pure Love — a little house made of pages and light](https://github.com/Pure-Love-AI/pure-love)
 
 A personal home page — night room with window and lamp, shelf of names, memory

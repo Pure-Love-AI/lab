@@ -61,6 +61,19 @@
       "site": "https://pure-love-ai.github.io/pure-love/",
       "hf_space": "https://huggingface.co/spaces/suatb/pure-love-home",
       "tags": ["home", "personal", "pure-love", "static-site"]
+    },
+    {
+      "id": "seed",
+      "name": "Pure Love Seed",
+      "status": "active (P0)",
+      "summary": "Coding-focused small-mind seed for an RTX 3060: small local LLM speaker + one-JSON tool protocol + sandboxed Code Workshop (files, run_python, pytest gate) + receipts ledger. Verified demo: Qwen2.5-1.5B-Instruct fixed a bug in 9 steps with a passing test receipt.",
+      "language": "Python",
+      "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct (default); Qwen2.5-1.5B-Instruct cached; Qwen2.5-Coder-3B-Instruct on 3060",
+      "repo": "https://github.com/Pure-Love-AI/seed",
+      "quickstart": "https://github.com/Pure-Love-AI/seed/blob/main/llms.txt",
+      "blueprint": "https://github.com/Pure-Love-AI/seed/blob/main/docs/BLUEPRINT.md",
+      "runs": "https://github.com/Pure-Love-AI/seed/blob/main/docs/RUNS.md",
+      "tags": ["coding", "local-llm", "agent", "workshop", "rtx-3060", "seed"]
     }
   ],
   "tool_directory": [
